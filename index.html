@@ -284,6 +284,28 @@
   }
   .recipe-notes strong{ color: var(--ink); }
 
+  /* Recipe scaler (servings / weight / count) */
+  .scaler{ margin: 0 0 1.5rem; padding: 0.9rem 1rem; background: var(--bg); border-radius: 5px; }
+  .scaler-modes{ display: flex; gap: 0.4rem; margin: 0 0 0.7rem; }
+  .scaler-modes button{
+    flex: 1; font-family: var(--font-mono); font-size: 0.75rem; padding: 0.5rem 0.3rem;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink-soft);
+    border-radius: 999px; cursor: pointer;
+  }
+  .scaler-modes button.on{ background: var(--sage-soft); color: var(--sage); border-color: var(--sage); }
+  .scaler-input{ display: flex; gap: 0.5rem; align-items: center; }
+  .scaler-input button{
+    width: 2.6rem; height: 2.6rem; font-size: 1.2rem; font-family: inherit; cursor: pointer;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 5px;
+  }
+  .scaler-input input{
+    flex: 1; min-width: 0; height: 2.6rem; text-align: center; font-size: 1rem; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink);
+  }
+  .scaler-hint{ margin: 0.55rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .scaler-hint.error{ color: var(--rust); }
+  .step-text .sc{ color: var(--ink); font-weight: 600; }
+
   footer{
     text-align: center;
     padding: 2rem 1rem 3rem;
@@ -349,6 +371,7 @@
     <ul class="toc-list">
       <li><a href="#recipe-couscous-salad">Mediterranean Israeli Couscous Salad</a></li>
       <li><a href="#recipe-parma-sauce">Quick Parma Sauce</a></li>
+      <li><a href="#recipe-roast-potatoes">Crispy Roast Potatoes</a></li>
     </ul>
   </div>
 </div>
@@ -889,6 +912,65 @@
       </div>
       <a class="back-to-top" href="#contents">↑ Back to contents</a>
     </article>
+
+    <article class="recipe-card" data-accent="sides" id="recipe-roast-potatoes">
+      <div class="recipe-head">
+        <h3>Crispy Roast Potatoes</h3>
+        <p class="recipe-desc">Parboiled, roughed up with cornflour and roasted in pre-heated oil until crisp. Scale it by servings, weight or how many potatoes you have.</p>
+        <div class="meta-row">
+          <span class="meta-pill" id="rp-serves">Serves 4</span>
+          <span class="meta-pill">~70 min</span>
+          <span class="meta-pill">220°C (200°C fan)</span>
+          <span class="meta-pill" id="rp-trays">1 tray</span>
+        </div>
+      </div>
+      <div class="recipe-body">
+        <h4>Scale by</h4>
+        <div class="scaler">
+          <div class="scaler-modes">
+            <button type="button" data-mode="serv" class="on">Servings</button>
+            <button type="button" data-mode="g">Weight (g)</button>
+            <button type="button" data-mode="n">Potatoes</button>
+          </div>
+          <div class="scaler-input">
+            <button type="button" data-step="-1" aria-label="Decrease">−</button>
+            <input type="number" inputmode="decimal" value="4" min="1" aria-label="Amount">
+            <button type="button" data-step="1" aria-label="Increase">+</button>
+          </div>
+          <p class="scaler-hint">≈ 750 g peeled potatoes (about 4 medium)</p>
+        </div>
+
+        <h4>Ingredients</h4>
+        <ul class="checklist">
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="750" data-t="g">750 g</span></span><span class="item">Potatoes, peeled and cut into 5 cm chunks</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="1" data-t="tbsp">1 tbsp</span></span><span class="item">Salt (for the boiling water)</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="1.5" data-t="tbsp">1½ tbsp</span></span><span class="item">Cornflour</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="0.75" data-t="tsp">¾ tsp</span></span><span class="item">Fine salt (for coating)</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="60" data-t="ml">60 ml</span></span><span class="item">Olive oil, vegetable oil or duck fat</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="0.5" data-t="tsp">½ tsp</span></span><span class="item">Flaky salt, to finish</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="2" data-t="whole">2</span></span><span class="item">Rosemary sprigs (optional)</span></label></li>
+          <li><label><input type="checkbox"><span class="amount"><span class="sc" data-q="3" data-t="whole">3</span></span><span class="item">Garlic cloves, smashed (optional)</span></label></li>
+        </ul>
+
+        <h4>Method</h4>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><p class="step-title">Heat the oil</p><p class="step-text">Preheat the oven to 220°C (200°C fan). Pour <span class="sc" data-q="60" data-t="ml">60 ml</span> oil into a roasting tray and put it on the top shelf to heat while you boil the potatoes. It needs at least 10 minutes in the oven.<span class="rp-two-trays" hidden> Split the oil evenly between <span class="rp-tray-count">2</span> trays, one on the top shelf and one in the middle.</span></p></div></li>
+          <li><span class="step-num">2</span><div><p class="step-title">Bring to the boil</p><p class="step-text">Put the <span class="sc" data-q="750" data-t="g">750 g</span> potatoes in a large pot and cover with cold water by about 3 cm. Add <span class="sc" data-q="1" data-t="tbsp">1 tbsp</span> salt. Put on high heat with the lid on and bring to a full rolling boil (usually about 10 minutes). Don't start the simmer timer yet.</p></div></li>
+          <li><span class="step-num">3</span><div><p class="step-title">Parboil — 10 min</p><p class="step-text">Once at a full boil, remove the lid, turn the heat to medium for a steady simmer and start the timer. Check at 8 minutes: they're ready when the outsides look slightly fuzzy and a knife slides in with a little resistance in the centre. If still firm, give them the full 10 minutes.</p></div></li>
+          <li><span class="step-num">4</span><div><p class="step-title">Steam dry — 3 min</p><p class="step-text">Drain into a colander and leave them to steam dry, without moving them, until the surfaces look dry and chalky.</p></div></li>
+          <li><span class="step-num">5</span><div><p class="step-title">Rough them up</p><p class="step-text">Tip the potatoes back into the empty pot, sprinkle over <span class="sc" data-q="1.5" data-t="tbsp">1½ tbsp</span> cornflour and <span class="sc" data-q="0.75" data-t="tsp">¾ tsp</span> fine salt, put the lid on and shake hard for 10 to 15 seconds until the edges are fluffy and roughed up.</p></div></li>
+          <li><span class="step-num">6</span><div><p class="step-title">Into the hot oil</p><p class="step-text">Carefully take the tray out and add the potatoes to the hot oil (it will spit). Turn them so they're coated all over and space them with about a 2 cm gap between each.</p></div></li>
+          <li><span class="step-num">7</span><div><p class="step-title">Roast — 25 min</p><p class="step-text">Roast on the top shelf for 25 minutes, then turn each potato.<span class="rp-two-trays" hidden> Swap the trays between shelves at the same time.</span></p></div></li>
+          <li><span class="step-num">8</span><div><p class="step-title">Finish — 20 min</p><p class="step-text">Add the rosemary and garlic if using, then roast until deep golden and crunchy all over.</p></div></li>
+          <li><span class="step-num">9</span><div><p class="step-title">Serve</p><p class="step-text">Sprinkle with <span class="sc" data-q="0.5" data-t="tsp">½ tsp</span> flaky salt and serve straight away.</p></div></li>
+        </ol>
+      </div>
+      <div class="recipe-notes">
+        <strong>Notes:</strong> Best potatoes are floury ones like Sebago, King Edward or Russet, which rough up the most. Spud Lite works too but holds more moisture, so don't skip the full steam dry. Leave a 2 cm gap between potatoes so they roast instead of steaming. Over about 1 kg, use two trays. Cooking times stay the same at any amount (chunk size sets the time); a bigger pot just takes longer to come to the boil.<br><br>
+        <strong>Assumptions:</strong> 1 serving ≈ 190 g peeled potato, 1 medium potato ≈ 170 g, two trays past 1 kg, and the ~70 min total is estimated from the step times.
+      </div>
+      <a class="back-to-top" href="#contents">↑ Back to contents</a>
+    </article>
   </section>
 
 </main>
@@ -935,6 +1017,77 @@
       openContentsPanel();
     });
   });
+
+  /* Crispy Roast Potatoes scaler: base recipe is 750 g potatoes = 4 servings */
+  (function(){
+    var card = document.getElementById('recipe-roast-potatoes');
+    if (!card) return;
+    var BASE = 750, PER_SERVE = 187.5, PER_POTATO = 170;
+    var mode = 'serv';
+    var input = card.querySelector('.scaler-input input');
+    var hint = card.querySelector('.scaler-hint');
+    var modeBtns = card.querySelectorAll('.scaler-modes button');
+
+    function spoon(x){
+      x = Math.max(0.25, Math.round(x * 4) / 4);
+      var w = Math.floor(x), f = x - w;
+      var frac = {0:'', 0.25:'¼', 0.5:'½', 0.75:'¾'}[f];
+      return (w ? String(w) : '') + frac;
+    }
+    function grams(){
+      var v = parseFloat(input.value);
+      if (!(v > 0)) return null;
+      return mode === 'serv' ? v * PER_SERVE : mode === 'g' ? v : v * PER_POTATO;
+    }
+    function render(){
+      var g = grams();
+      if (g === null){ hint.textContent = 'Enter a number above 0'; hint.classList.add('error'); return; }
+      hint.classList.remove('error');
+      var k = g / BASE;
+      var shownG = mode === 'g' ? Math.round(g) : Math.round(g / 10) * 10;
+      var serves = Math.max(1, Math.round(g / PER_SERVE));
+      var count = Math.max(1, Math.round(g / PER_POTATO));
+      var trays = Math.max(1, Math.ceil(g / 1000));
+
+      card.querySelectorAll('.sc').forEach(function(el){
+        var q = parseFloat(el.getAttribute('data-q')) * k, t = el.getAttribute('data-t');
+        if (t === 'g') el.textContent = shownG + ' g';
+        else if (t === 'ml') el.textContent = Math.max(30, Math.round(q / 5) * 5) + ' ml';
+        else if (t === 'whole') el.textContent = Math.max(1, Math.round(q));
+        else el.textContent = spoon(q) + ' ' + t;
+      });
+
+      hint.textContent = mode === 'serv' ? '≈ ' + shownG + ' g peeled potatoes (about ' + count + ' medium)'
+        : mode === 'g' ? 'Serves about ' + serves + ' as a side'
+        : '≈ ' + shownG + ' g, serves about ' + serves + ' (assumes ~170 g per medium potato)';
+      document.getElementById('rp-serves').textContent = 'Serves ' + serves;
+      document.getElementById('rp-trays').textContent = trays + (trays > 1 ? ' trays' : ' tray');
+      card.querySelectorAll('.rp-two-trays').forEach(function(el){ el.hidden = trays < 2; });
+      card.querySelectorAll('.rp-tray-count').forEach(function(el){ el.textContent = trays; });
+    }
+    function setMode(m){
+      var g = grams() || BASE;
+      mode = m;
+      modeBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === m); });
+      input.value = m === 'serv' ? Math.max(1, Math.round(g / PER_SERVE))
+        : m === 'g' ? Math.round(g / 10) * 10
+        : Math.max(1, Math.round(g / PER_POTATO));
+      render();
+    }
+    modeBtns.forEach(function(b){
+      b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+    });
+    card.querySelectorAll('.scaler-input button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var stepSize = mode === 'g' ? 50 : 1;
+        var v = (parseFloat(input.value) || 0) + stepSize * parseInt(b.getAttribute('data-step'), 10);
+        input.value = Math.max(stepSize, v);
+        render();
+      });
+    });
+    input.addEventListener('input', render);
+    render();
+  })();
 </script>
 
 </body>
